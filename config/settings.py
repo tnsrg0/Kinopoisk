@@ -1,0 +1,2 @@
+API_BASE_URL = "https://api.poiskkino.dev"
+API_KEY = "P78M3HB-ZABM97G-NT3EP27-701CYBP"
