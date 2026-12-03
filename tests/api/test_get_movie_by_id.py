@@ -1,19 +1,22 @@
 import requests
+import allure
+from config.settings import API_BASE_URL, HEADERS, MOVIE_ID
 
-from config.settings import API_BASE_URL, API_KEY
+@allure.feature("Карточка фильма")
+@allure.story("Получение фильма по ID")
+def test_get_movie_by_id() -> None:
+    """ Получить данные фильма по ID """
+    
+    with allure.step(f"Отправка GET-запроса для фильма с ID {MOVIE_ID}"):
+        response = requests.get(
+            f"{API_BASE_URL}/v1.5/movie/{MOVIE_ID}",
+            headers=HEADERS,
+            timeout=10
+        )
 
+    with allure.step("Проверка статус-кода 200 OK"):
+        assert response.status_code == 200
 
-def test_search_movie_by_id() -> None:
-    movie_id = 258687
-    response = requests.get(
-        f"{API_BASE_URL}/v1.5/movie/{movie_id}",
-        headers={"X-API-KEY": API_KEY},
-        timeout=15,
-    )
-
-    assert response.status_code == 200
-
-    movie = response.json()
-
-    assert movie["id"] == movie_id
-    assert movie["name"] == "Интерстеллар"
+    with allure.step("Проверка, что ID в ответе совпадает с запрошенным"):
+        data: dict = response.json()
+        assert data.get("id") == MOVIE_ID

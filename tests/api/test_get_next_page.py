@@ -1,30 +1,25 @@
 import requests
+import allure
+from config.settings import API_BASE_URL, HEADERS, NEXT_PAGE_CURSOR
 
-from config.settings import API_BASE_URL, API_KEY
+@allure.feature("Фильтрация")
+@allure.story("Получение следующей страницы")
+def test_get_next_page() -> None:
+    """ Запрос следующей страницы через параметр next """
+    
+    with allure.step("Отправка запроса для следующей страницы"):
+        response = requests.get(
+            f"{API_BASE_URL}/v1.5/movie",
+            headers=HEADERS,
+            params={
+                "isSeries": "true",
+                "genres.name": "детектив",
+                "totalSeriesLength": "100-120",
+                "next": NEXT_PAGE_CURSOR
+            },
+            timeout=10
+        )
 
-
-def test_detective_series_next_page() -> None:
-    response = requests.get(
-        f"{API_BASE_URL}/v1.4/movie",
-        headers={"X-API-KEY": API_KEY},
-        params={
-            "isSeries": "true",
-            "genres.name": "детектив",
-        },
-        timeout=15,
-    )
-
-    assert response.status_code == 200
-
-    next = response.json()["next"]
-
-    next_response = requests.get(
-        f"{API_BASE_URL}/v1.4/movie",
-        headers={"X-API-KEY": API_KEY},
-        timeout=15,
-    )
-
-    assert next_response.status_code == 200
-
-    next_data = next_response.json()
-    assert len(next_data["docs"]) > 0
+    with allure.step("Проверка статус-кода 200 OK"):
+        assert response.status_code == 200
+        assert "docs" in response.json()

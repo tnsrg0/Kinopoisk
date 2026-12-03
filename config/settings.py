@@ -1,2 +1,14 @@
-API_BASE_URL = "https://api.poiskkino.dev"
-API_KEY = "P78M3HB-ZABM97G-NT3EP27-701CYBP"
+API_BASE_URL: str = "https://api.poiskkino.dev"
+API_KEY:  str = "P78M3HB-ZABM97G-NT3EP27-701CYBP"
+
+MOVIE_QUERY: str = "Интерстеллар"
+
+MOVIE_ID: int = 258687
+
+ACTOR_ID: int = 797
+
+NEXT_PAGE_CURSOR: str = "eyJ2IjpbbnVsbF0sImlkIjoiNjk4ZDc5MTA3NWNiYWFjMTliMjFhMjE4IiwicCI6Mn0="
+
+HEADERS: dict[str, str] = {
+    "X-API-KEY": API_KEY
+}
