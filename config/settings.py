@@ -1,6 +1,8 @@
 API_BASE_URL: str = "https://api.poiskkino.dev"
 API_KEY:  str = "P78M3HB-ZABM97G-NT3EP27-701CYBP"
 
+UI_BASE_URL: str = "https://kinopoisk.ru"
+
 MOVIE_QUERY: str = "Интерстеллар"
 
 MOVIE_ID: int = 258687
