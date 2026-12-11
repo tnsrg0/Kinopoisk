@@ -7,6 +7,8 @@ MOVIE_QUERY: str = "Интерстеллар"
 
 MOVIE_ID: int = 258687
 
+ACTOR_NAME: str = "Мэттью Макконахи"
+
 ACTOR_ID: int = 797
 
 NEXT_PAGE_CURSOR: str = "eyJ2IjpbbnVsbF0sImlkIjoiNjk4ZDc5MTA3NWNiYWFjMTliMjFhMjE4IiwicCI6Mn0="

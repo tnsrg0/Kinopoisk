@@ -1,29 +1,24 @@
 import allure
 from playwright.sync_api import Page
 from tests.ui.pages.search_page import SearchPage
-from tests.ui.pages.search_results import SearchResultsPage
 from config.settings import MOVIE_QUERY
 
-@allure.feature("UI Поиск")
-@allure.story("Поиск фильма по названию")
-def test_search_movie_by_title(page: Page) -> None:  # Передаем page как фикстуру
-    """ 110 Поиск фильма по названию """
-    
+@allure.title("Поиск фильма по названию")
+def test_search_movie_by_title(page: Page) -> None:
+    """Поиск фильма по названию"""
     search_page = SearchPage(page)
-    search_page.open()
-    search_page.enter_movie_name(MOVIE_QUERY)
-
-    with allure.step("Появление подсказки"):
-        # Ожидаем появление элемента-подсказки
-        search_page.movie_search_suggestion.wait_for(state="visible", timeout=10000)
-
-    search_page.click_search()
-
-    result_page = SearchResultsPage(page)
     
-    # Получаем актуальный текст (вызываем метод со скобками ())
-    actual_title = result_page.get_actual_movie_title()
+    with allure.step("Открытие главной страницы Кинопоиска"):
+        search_page.open()
+    
+    with allure.step(f"Ввод названия фильма '{MOVIE_QUERY}' в поисковую строку"):
+        search_page.enter_movie_name(MOVIE_QUERY)
+    
+    with allure.step(f"Проверка: фильм '{MOVIE_QUERY}' отображается в выпадающих подсказках"):
+        search_page.should_show_movie_in_suggestions(MOVIE_QUERY)
 
-    with allure.step(f"Название найденного фильма '{actual_title}' соответствует запросу '{MOVIE_QUERY}'"):
-        # Используем == для точной проверки заголовка
-        assert actual_title == MOVIE_QUERY, f"Ожидали фильм '{MOVIE_QUERY}', но получили '{actual_title}'"
+    with allure.step("Нажатие на кнопку поиска (лупу)"):
+        search_page.click_search_button()
+
+    with allure.step(f"Проверка: первый результат поиска на странице равен '{MOVIE_QUERY}'"):
+        search_page.verify_first_result_should_be(MOVIE_QUERY)
