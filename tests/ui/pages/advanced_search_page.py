@@ -5,54 +5,44 @@ class AdvancedSearchPage:
     def __init__(self, page: Page) -> None:
         self.page = page
         
-        # --- МЕСТО ДЛЯ ВАШИХ ЛОКАТОРОВ ---
-        # Сюда вы добавите локаторы:
-        # 1. Поля/кнопки "Что искать?"
-        # 2. Элемента "Сериалы" в списке
-        # 3. Элемента "Детектив" в списке жанров
-        # 4. Кнопки "Поиск"
-        # 5. Элементов проверки на странице результатов (тип и жанр)
+        # Локаторы выпадающих списков и кнопок
+        self.content_type_dropdown = page.locator('select[class="text el_17"]')
+        self.genre_dropdown = page.locator('select[id="m_act[genre]"]')
+        self.search_button = page.locator('input[class="el_18 submit nice_button"]')
+        self.result_cards = page.locator('div.info')
 
-    def open(self) -> None:
-        """Открытие сайта Кинопоиск"""
-        with allure.step("Открытие сайта Кинопоиск"):
-            # Код открытия главной страницы
-            pass
 
-    def open_content_type_dropdown(self) -> None:
-        """Нажать на выпадающий список 'Что искать?'"""
-        with allure.step("Нажатие на выпадающий список 'Что искать?'"):
-            # Код клика по выпадающему списку типов контента
-            pass
+    def select_content_type_series(self) -> None:
+        """Выбрать тип контента 'Сериалы'"""
+        with allure.step("В поле 'Что искать?' выбираем значение 'Сериалы'"):
+            self.content_type_dropdown.click()
+            self.content_type_dropdown.select_option(value="serial")
 
-    def select_content_type(self, content_type: str) -> None:
-        """Выбрать тип контента (например, 'Сериалы')"""
-        with allure.step(f"Выбор значения '{content_type}' в поле 'Что искать?'"):
-            # Код клика по нужному значению и проверки, что оно отобразилось
-            pass
-
-    def select_genre(self, genre_name: str) -> None:
-        """Из списка 'Жанры' выбрать нужный жанр (например, 'Детектив')"""
-        with allure.step(f"Выбор жанра '{genre_name}'"):
-            # Код выбора жанра и проверки, что он стал активным фильтром
-            pass
+    def select_genre_detective(self) -> None:
+        """Из списка 'Жанры' выбрать жанр 'Детектив'"""
+        with allure.step("Выбор жанра 'Детектив'"):
+            self.genre_dropdown.click()
+            self.genre_dropdown.select_option(value="17")
 
     def click_search_button(self) -> None:
         """Нажать кнопку 'поиск'"""
         with allure.step("Нажатие на кнопку 'Поиск'"):
-            # Код клика по кнопке запуска расширенного поиска
-            pass
+            self.search_button.click()
 
-    # --- МЕТОДЫ ПРОВЕРКИ РЕЗУЛЬТАТОВ ВЫДАЧИ ---
 
-    def verify_results_content_type(self, expected_type: str) -> None:
-        """Проверить, что отображаемые результаты соответствуют выбранному типу контента"""
-        with allure.step(f"Проверка: результаты соответствуют типу '{expected_type}'"):
-            # Код валидации, что в выдаче находятся именно сериалы
-            pass
+    def verify_results_are_series(self) -> None:
+        """Проверить, что каждый результат поиска — это сериал"""
+        with allure.step("Проверка: все результаты соответствуют типу 'сериал'"):
+            self.result_cards.first.wait_for(state="visible", timeout=5000)
+            all_titles = self.result_cards.locator('p.name a').all_text_contents()
+            for title in all_titles:
+                assert "сериал" in title.lower(), f"Ошибка! Нашли не сериал: '{title}'"
 
-    def verify_results_genre(self, expected_genre: str) -> None:
-        """Проверить, что отображаемые результаты соответствуют выбранному жанру"""
-        with allure.step(f"Проверка: результаты соответствуют жанру '{expected_genre}'"):
-            # Код валидации, что у результатов стоит жанр детектив
-            pass
+    def verify_results_are_detectives(self) -> None:
+        """Проверить, что каждый результат поиска имеет жанр детектив"""
+        with allure.step("Проверка: все результаты соответствуют жанру 'детектив'"):
+            self.result_cards.first.wait_for(state="visible", timeout=5000)
+            all_texts = self.result_cards.locator('span.gray').all_text_contents()
+            genre_lines = [text for text in all_texts if '(' in text and ')' in text]
+            for line in genre_lines:
+                assert "детектив" in line.lower(), f"Ошибка! В жанрах нет детектива: '{line.strip()}'"

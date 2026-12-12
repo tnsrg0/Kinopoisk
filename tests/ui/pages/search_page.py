@@ -21,7 +21,7 @@ class SearchPage:
     def close_ad_if_present(self) -> None:
         """Закрыть всплывающий баннер"""
         try:
-            self.close_ad_button.wait_for(state="visible", timeout=10000)
+            self.close_ad_button.wait_for(state="visible", timeout=5000)
             with allure.step("Баннер обнаружен, закрываем"):
                 self.close_ad_button.click()
         except Exception:
@@ -52,15 +52,18 @@ class SearchPage:
         with allure.step(f"Проверка: фильм '{movie_name}' отображается в подсказках"):
             suggestion = self._get_suggestion_locator(movie_name)
             
-            suggestion.wait_for(state="visible", timeout=10000)
+            suggestion.wait_for(state="visible", timeout=5000)
             
             assert suggestion.is_visible()
 
     def verify_first_result_should_be(self, movie_name: str) -> None:
         """Проверить, что первый фильм в результатах поиска совпадает с ожидаемым"""
+                
+        self.close_ad_if_present()
+
         with allure.step(f"Проверка: первый результат поиска равен '{movie_name}'"):
             
-            self.first_movie_result_title.wait_for(state="visible", timeout=10000)
+            self.first_movie_result_title.wait_for(state="visible", timeout=5000)
 
             actual_title = self.first_movie_result_title.text_content()
 
@@ -74,5 +77,5 @@ class SearchPage:
     def click_first_movie_result(self) -> None:
         """Нажать на название первого фильма в результатах поиска для перехода на карточку"""
         with allure.step("Нажатие на первый фильм в результатах поиска"):
-            self.first_movie_result_title.wait_for(state="visible", timeout=10000)
+            self.first_movie_result_title.wait_for(state="visible", timeout=5000)
             self.first_movie_result_title.click()

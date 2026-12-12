@@ -14,24 +14,21 @@ def test_advanced_search_by_type_and_genre(page: Page) -> None:
         search_page.open()
         search_page.click_advanced_search()
 
-    with allure.step("   "):
-        advanced_search_page.
 
-    with allure.step("Нажать на выпадающий список “Что искать?”"):
-        
-
-    with allure.step("Выбрать значение “Сериалы”"):
-
+    with allure.step("Из списка “Что искать?” выбрать значение “Сериалы”"):
+        advanced_search_page.select_content_type_series()
 
     with allure.step("Из списка “Жанры” выбрать значение “Детектив”"):
-
+        advanced_search_page.select_genre_detective()
 
     with allure.step("Нажать кнопку “поиск”"):
-
-
+        advanced_search_page.click_search_button()
+        
     with allure.step(
         "Открывается страница с результатами поиска." \
         "Отображаемые результаты соответствуют выбранным фильтрам:" \
         "тип контента - сериалы, жанр - детектив"
     ):
+        advanced_search_page.verify_results_are_series
+        advanced_search_page.verify_results_are_detectives
         
