@@ -4,10 +4,11 @@ from tests.ui.pages.search_page import SearchPage
 from tests.ui.pages.movie_page import MovieCardPage
 from config.settings import MOVIE_QUERY
 
+
 @allure.title("Переход из результатов поиска на карточку фильма")
 def test_navigate_to_movie_card(page: Page) -> None:
     """Переход из результатов поиска на карточку фильма"""
-    
+
     search_page = SearchPage(page)
     movie_card_page = MovieCardPage(page)
 
