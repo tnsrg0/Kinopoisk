@@ -9,6 +9,8 @@ MOVIE_ID: int = 258687
 
 ACTOR_NAME: str = "Мэттью Макконахи"
 
+ACTOR_BIRTH_DATE: str = "4 ноября, 1969"
+
 ACTOR_ID: int = 797
 
 NEXT_PAGE_CURSOR: str = (
