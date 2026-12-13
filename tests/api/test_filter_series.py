@@ -2,11 +2,11 @@ import requests
 import allure
 from config.settings import API_BASE_URL, HEADERS
 
-@allure.feature("Фильтрация")
-@allure.story("Фильтрация сериалов по жанру и количеству серий")
+
+@allure.title("Фильтрация сериалов по жанру и количеству серий")
 def test_filter_series() -> None:
     """ Поиск детективных сериалов от 100 до 120 серий """
-    
+
     with allure.step("Отправка GET-запроса с фильтрами"):
         response = requests.get(
             f"{API_BASE_URL}/v1.5/movie",
@@ -26,6 +26,6 @@ def test_filter_series() -> None:
         data: dict = response.json()
         movies: list = data.get("docs", [])
         assert len(movies) > 0
-        
+
         for movie in movies:
             assert movie.get("isSeries") is True

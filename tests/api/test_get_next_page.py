@@ -2,11 +2,11 @@ import requests
 import allure
 from config.settings import API_BASE_URL, HEADERS, NEXT_PAGE_CURSOR
 
-@allure.feature("Фильтрация")
-@allure.story("Получение следующей страницы")
+
+@allure.title("Получение следующей страницы")
 def test_get_next_page() -> None:
     """ Запрос следующей страницы через параметр next """
-    
+
     with allure.step("Отправка запроса для следующей страницы"):
         response = requests.get(
             f"{API_BASE_URL}/v1.5/movie",

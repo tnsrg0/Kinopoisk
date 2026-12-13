@@ -11,7 +11,10 @@ ACTOR_NAME: str = "Мэттью Макконахи"
 
 ACTOR_ID: int = 797
 
-NEXT_PAGE_CURSOR: str = "eyJ2IjpbbnVsbF0sImlkIjoiNjk4ZDc5MTA3NWNiYWFjMTliMjFhMjE4IiwicCI6Mn0="
+NEXT_PAGE_CURSOR: str = (
+    "eyJ2IjpbbnVsbF0sImlkIjoiNjk4ZDc5MTA3"
+    "NWNiYWFjMTliMjFhMjE4IiwicCI6Mn0="
+)
 
 HEADERS: dict[str, str] = {
     "X-API-KEY": API_KEY
