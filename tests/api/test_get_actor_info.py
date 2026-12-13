@@ -2,8 +2,8 @@ import requests
 import allure
 from config.settings import API_BASE_URL, HEADERS, ACTOR_ID
 
-@allure.feature("Персоны")
-@allure.story("Получение информации об актере")
+
+@allure.title("Получение информации об актере")
 def test_get_actor_info() -> None:
     """ Проверка полей карточки актера """
 

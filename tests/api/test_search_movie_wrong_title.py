@@ -2,11 +2,11 @@ import requests
 import allure
 from config.settings import API_BASE_URL, HEADERS
 
-@allure.feature("Поиск")
-@allure.story("Негативный поиск")
+
+@allure.title("Негативный поиск")
 def test_search_movie_wrong_title() -> None:
     """ Поиск несуществующего фильма """
-    
+
     with allure.step("Отправка запроса с некорректным названием"):
         response = requests.get(
             f"{API_BASE_URL}/v1.5/movie/search",
